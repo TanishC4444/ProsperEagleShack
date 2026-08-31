@@ -19,6 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="storefront.css">
+    <link rel="stylesheet" href="firebase-ui.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +28,7 @@
         <div class="shell nav-inner">
             <a class="store-brand" href="index.html" aria-label="Eagle Shack home"><span class="brand-mark">ES</span><span class="brand-copy"><strong>Eagle Shack</strong><span>Prosper High School</span></span></a>
             <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><i class="fa-solid fa-bars"></i></button>
-            <nav class="store-menu" aria-label="Primary navigation" data-menu><a href="#products">Products</a><a href="services.html">Services</a><a href="volunteer.html">Volunteer</a><a href="#about">Our story</a><a class="nav-pill" href="#connect">Connect</a></nav>
+            <nav class="store-menu" aria-label="Primary navigation" data-menu><a href="#products">Products</a><a href="services.html">Services</a><a href="volunteer.html">Volunteer</a><a href="#about">Our story</a><a href="login.html" data-auth-link>Staff login</a><a class="nav-pill" href="#connect">Connect</a></nav>
         </div>
     </header>
     <main id="main">
@@ -37,6 +38,12 @@
             <a class="hero-scroll" href="#products" aria-label="Scroll to products"><span>Explore the menu</span><i class="fa-solid fa-arrow-down"></i></a>
         </section>
         <section class="quick-strip" aria-label="Store highlights"><div class="shell quick-grid"><div><strong>50¢</strong><span>Starting price</span></div><div><strong>6</strong><span>Product categories</span></div><div><strong>100%</strong><span>Student-led energy</span></div><div><strong>PHS</strong><span>Made for Eagle Nation</span></div></div></section>
+        <section class="live-section section" id="updates">
+            <div class="shell">
+                <div class="section-heading"><div><span class="kicker">Live from Firebase</span><h2>From the Shack.</h2></div><div class="live-source"><span class="live-dot"></span><span data-firebase-status>Connecting to live updates…</span></div></div>
+                <div class="announcement-grid" id="announcements-container" data-announcements aria-live="polite"><div class="data-loading">Loading announcements…</div></div>
+            </div>
+        </section>
         <section class="catalog section" id="products">
             <div class="shell">
                 <div class="section-heading catalog-heading"><div><span class="kicker">What’s at the Shack</span><h2>Find your next favorite.</h2><p>Search the full menu or jump to a category. Stock can vary throughout the day.</p></div><label class="product-search"><span class="sr-only">Search products</span><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search snacks, drinks, gear…" data-product-search></label></div>
@@ -68,6 +75,9 @@
         <section class="cta-band"><div class="shell cta-band-inner"><div><span class="kicker light">Your ideas stock the shelves</span><h2>What should we carry next?</h2></div><a class="button button-lime" href="https://forms.gle/tqpL57TMnWR2yXtAA" target="_blank" rel="noopener">Take the product survey <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></section>
     </main>
     <footer class="site-footer"><div class="shell footer-grid"><div class="footer-brand"><a class="store-brand" href="index.html"><span class="brand-mark">ES</span><span class="brand-copy"><strong>Eagle Shack</strong><span>Prosper High School</span></span></a><p>Prosper High School’s student-run stop for snacks, drinks, spirit wear, and practical business experience.</p></div><div><h2>Explore</h2><a href="#products">Products</a><a href="services.html">Services</a><a href="volunteer.html">Volunteer</a><a href="login.html">Staff login</a></div><div><h2>Prosper HS</h2><a href="https://www.prosper-isd.net/o/phs" target="_blank" rel="noopener">School website</a><a href="https://www.instagram.com/pisdprosperhs/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/ProsperHS" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.facebook.com/ProsperHighSchool/" target="_blank" rel="noopener">Facebook</a></div><div><h2>Visit</h2><address>301 Eagle Drive<br>Prosper, TX 75078</address><a href="tel:+19456788000">945-678-8000</a><a href="https://maps.google.com/?q=Prosper+High+School+301+Eagle+Drive+Prosper+TX+75078" target="_blank" rel="noopener">Open in Maps</a></div></div><div class="shell footer-bottom"><span>© <span data-year></span> Eagle Shack · Prosper High School</span><span>Student-built. Eagle-powered.</span></div></footer>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <script src="scripts.js"></script>
 </body>
 </html>
