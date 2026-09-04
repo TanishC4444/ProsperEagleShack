@@ -1,5 +1,3 @@
-![A school store catalog, community volunteering, secure administration, inventory, and analytics](https://images.unsplash.com/photo-1778735940467-13355c2019cd?auto=format&fit=crop&w=1800&h=600&q=82)
-*Real photography by [Ashutosh Gupta on Unsplash](https://unsplash.com/photos/focused-student-studying-at-a-library-table-with-a-laptop-NASjMHJ9OhI).*
 
 # Prosper Eagle Shack
 
