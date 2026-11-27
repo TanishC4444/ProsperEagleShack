@@ -1,0 +1,13 @@
+{
+  "name": "eagle-shack-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only database --project demo-eagle-shack \"node --test tests/database.rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.1.0",
+    "firebase-tools": "^15.0.0"
+  }
+}

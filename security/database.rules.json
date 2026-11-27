@@ -1,0 +1,14 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "announcements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'admin@eagleshack.com'"
+    },
+    "opportunities": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'admin@eagleshack.com'"
+    }
+  }
+}

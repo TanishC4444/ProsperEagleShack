@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {after,before,beforeEach,test} from 'node:test';
+import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
+let env;
+before(async()=>{env=await initializeTestEnvironment({projectId:'demo-eagle-shack',database:{host:'127.0.0.1',port:9005,rules:readFileSync('security/database.rules.json','utf8')}})});
+after(async()=>{await env?.cleanup()});
+beforeEach(async()=>{await env.clearDatabase();await env.withSecurityRulesDisabled(async context=>{await context.database().ref('/').set({announcements:{example:{title:'Synthetic notice'}},opportunities:{example:{title:'Synthetic opportunity'}},private:{test:'not public'}})})});
+test('visitors can read both public collections',async()=>{const db=env.unauthenticatedContext().database();for(const collection of ['announcements','opportunities'])await assertSucceeds(db.ref(collection).get())});
+test('visitors cannot create announcements or opportunities',async()=>{const db=env.unauthenticatedContext().database();for(const collection of ['announcements','opportunities'])await assertFails(db.ref(collection+'/new').set({title:'Synthetic'}))});
+test('visitors cannot modify or delete existing content',async()=>{const db=env.unauthenticatedContext().database();await assertFails(db.ref('announcements/example').update({title:'Changed'}));await assertFails(db.ref('opportunities/example').remove())});
+test('ordinary signed-in users cannot write',async()=>{await assertFails(env.authenticatedContext('visitor',{email:'visitor@example.com'}).database().ref('announcements/new').set({title:'Synthetic'}))});
+test('the existing staff identity can create, update, and delete content',async()=>{const db=env.authenticatedContext('admin',{email:'admin@eagleshack.com'}).database();await assertSucceeds(db.ref('announcements/new').set({title:'Synthetic'}));await assertSucceeds(db.ref('announcements/new').update({title:'Updated'}));await assertSucceeds(db.ref('announcements/new').remove());await assertSucceeds(db.ref('opportunities/new').set({title:'Synthetic'}))});
+test('root and nonpublic paths remain private',async()=>{const db=env.unauthenticatedContext().database();await assertFails(db.ref('/').get());await assertFails(db.ref('private').get());await assertFails(db.ref('private/new').set({test:true}));await assertFails(db.ref('announcements/random-empty-probe').set(null))});

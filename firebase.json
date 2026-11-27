@@ -1,0 +1,14 @@
+{
+  "database": {
+    "rules": "security/database.rules.json"
+  },
+  "emulators": {
+    "database": {
+      "port": 9005
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

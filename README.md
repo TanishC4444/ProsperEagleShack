@@ -23,3 +23,7 @@ Firebase browser configuration is public client configuration. Keep privileged s
 ![Actual local preview](docs/local-preview.jpg)
 
 [Detailed project guide](docs/project-guide.md)
+
+## Database rules
+
+[Deployment and role checks](docs/FIREBASE-SETUP.md) use the existing staff identity and preserve public storefront reads. The six rule tests pass in the emulator. Production deployment requires the Firebase project owner.
