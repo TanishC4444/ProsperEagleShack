@@ -1,0 +1,23 @@
+{
+  "canonical": "ProsperEagleShack",
+  "base_commit": "fe19da91d6cd79e8cabfc6ed9f26fcb155e06202",
+  "imports": [
+    {
+      "source": "EagleShack",
+      "original_default_head": "a63c4a793675b10263a600d726a843b390e82570",
+      "original_default_tree": "aa01e7bd4a0a0966f3153e83bcaf85b35cb13a29",
+      "refs": [
+        {
+          "source_ref": "refs/heads/main",
+          "destination_ref": "refs/heads/history/EagleShack/main",
+          "sha": "a63c4a793675b10263a600d726a843b390e82570"
+        }
+      ],
+      "history_sha_preserved": true
+    }
+  ],
+  "local_imports": [],
+  "archive_candidates": [
+    "EagleShack"
+  ]
+}
