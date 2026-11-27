@@ -1,31 +1,34 @@
 # Prosper Eagle Shack
 
-A school-store website with a searchable product menu, announcements, services, volunteering, and Firebase-backed staff tools. This is the maintained storefront; EagleShack contains an earlier landing page.
+A school-store website with a searchable product menu, services, announcements, volunteering opportunities, and Firebase-backed staff tools. This is the maintained Eagle Shack storefront.
 
-## Preview
+![Eagle Shack storefront running locally](docs/local-preview.jpg)
+
+## Preview locally
+
+Requires Git and Python 3. No frontend build or Node.js installation is needed for the storefront.
 
 ```sh
+git clone https://github.com/TanishC4444/ProsperEagleShack.git
+cd ProsperEagleShack
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000`. No frontend build is required.
+Open <http://127.0.0.1:8000>. Browse the menu on `index.html`, services on `services.html`, and opportunities on `volunteer.html`. Stop with Ctrl+C. If port 8000 is busy, use another port and update the URL.
 
-## Use
+## Staff tools and Firebase
 
-Browse products on `index.html`, store services on `services.html`, and opportunities on `volunteer.html`. Authorized staff use `login.html` and the administration pages. Dynamic data requires a configured Firebase project and an authorized origin.
+Dynamic announcements, opportunities, and staff actions require Firebase configuration and an authorized origin. Browser Firebase configuration is public client configuration; service-account keys must stay outside source control.
 
-## Verified status
+**Production database security is unfinished.** Restrictive rules are committed and six emulator tests passed, but the rules have not been deployed to the live project. Earlier live checks found unauthenticated database access. An authorized project owner must complete [Firebase setup and deployment](docs/FIREBASE-SETUP.md) before relying on staff-only editing.
 
-The actual storefront rendered locally, including its menu and navigation. Staff authentication, database permissions, registrations, and administrative writes were not tested during this pass. Public page rendering is not proof of production authorization.
+To check rules locally, install Node.js 22+ and Java 21+, then run:
 
-Firebase browser configuration is public client configuration. Keep privileged service-account keys out of this repository and enforce access through Firebase rules.
+```sh
+npm ci
+npm run test:rules
+```
 
-![Actual local preview](docs/local-preview.jpg)
+Tests use a demo database and synthetic identities. They do not change production rules. Local storefront rendering was checked; staff sign-in and the complete registration/admin flow still need owner verification.
 
-[Detailed project guide](docs/project-guide.md)
-
-## Database rules
-
-[Deployment and role checks](docs/FIREBASE-SETUP.md) use the existing staff identity and preserve public storefront reads. The six rule tests pass in the emulator. Production deployment requires the Firebase project owner.
-
-[Consolidated source and history](docs/consolidation/README.md)
+[Detailed project guide](docs/project-guide.md) · [Earlier source and history](docs/consolidation/README.md)
