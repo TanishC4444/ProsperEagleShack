@@ -32,3 +32,7 @@ npm run test:rules
 Tests use a demo database and synthetic identities. They do not change production rules. Local storefront rendering was checked; staff sign-in and the complete registration/admin flow still need owner verification.
 
 [Detailed project guide](docs/project-guide.md) · [Earlier source and history](docs/consolidation/README.md)
+
+---
+
+[Related projects and research — Tanish Chauhan](https://github.com/TanishC4444/TanishC4444/blob/main/WORK.md)
